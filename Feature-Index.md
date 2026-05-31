@@ -1,5 +1,3 @@
-# Feature Index
-
 This page maps Stratum config sections to implementation files and patch files.
 
 ## Source of Truth
