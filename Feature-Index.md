@@ -8,7 +8,7 @@ This page maps Stratum config sections to implementation files and patch files.
 
 ## Deep Dives
 
-- [Feature: Packet Back-Pressure](https://github.com/trevorftp/Stratum/wiki/Feature:-Packet-Back-Pressure)
+- [Feature: Packet Back-Pressure](https://github.com/trevorftp/Stratum/wiki/Feature:-Packet-Back%E2%80%90Pressure)
 - [Feature: Entity Partition Reuse](https://github.com/trevorftp/Stratum/wiki/Feature:-Entity-Partition-Reuse)
 - [Feature: Repulse-Agents Gate and Collision Cap](https://github.com/trevorftp/Stratum/wiki/Feature:-Repulse-Agents-Gate-and-Collision-Cap)
 - [Feature: Selection Raytrace Throttle](https://github.com/trevorftp/Stratum/wiki/Feature:-Selection-Raytrace-Throttle)
