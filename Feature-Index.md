@@ -5,7 +5,6 @@ This page maps Stratum config sections to implementation files and patch files.
 - Config model: `sources/VintagestoryLib/Vintagestory/Server/StratumConfig.cs`
 - Runtime wiring: `sources/VintagestoryLib/Vintagestory/Server/StratumRuntime.cs`, `sources/VintagestoryLib/Vintagestory/Server/ServerSystemStratum.cs`
 - Patch behavior: files under `patches/`
-- Link format: GitHub wiki page URLs (for example `Feature:-AI-Task-Scan-Throttle`)
 
 ## Deep Dives
 
