@@ -1,5 +1,3 @@
-# Feature: Block Break Guard
-
 This feature validates block-break progress server-side before accepting the break.
 
 ## Config Surface
