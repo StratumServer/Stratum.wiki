@@ -10,6 +10,7 @@ Welcome! This wiki is code-backed documentation for Stratum.
 - [Hardening](https://github.com/trevorftp/Stratum/wiki/Hardening)
 - [Commands and Identity](https://github.com/trevorftp/Stratum/wiki/Commands-and-Identity)
 - [Detection and Compatibility](https://github.com/trevorftp/Stratum/wiki/Detection-and-Compatibility)
+- [Why Stratum Is a Fork](https://github.com/trevorftp/Stratum/wiki/Why-Stratum-Is-a-Fork)
 
 ## Source of Truth
 
