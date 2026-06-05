@@ -1,10 +1,12 @@
+# Server Config
+
 Stratum does not piggyback on vanilla server config. It loads its own config files at startup and keeps the main config split into sidecars.
 
 ## Source of Truth
 
-- Config model: `sources/VintagestoryLib/Vintagestory/Server/StratumConfig.cs`
-- Config load/save: `sources/VintagestoryLib/Vintagestory/Server/StratumRuntime.cs`
-- Startup wiring: `sources/VintagestoryLib/Vintagestory/Server/ServerSystemStratum.cs`
+- Config model: `sources/VintagestoryLib/Vintagestory.Server/StratumConfig.cs`
+- Config load/save: `sources/VintagestoryLib/Vintagestory.Server/StratumRuntime.cs`
+- Startup wiring: `sources/VintagestoryLib/Vintagestory.Server/ServerSystemStratum.cs`
 
 ## Files
 
