@@ -15,11 +15,42 @@ StratumChunkSendingConfig stratumChunkSending = StratumRuntime.Config.Performanc
 StratumChunkGenerationConfig stratumChunkGeneration = StratumRuntime.Config.Performance.ChunkGeneration;
 StratumChunkRequestManagementConfig stratumChunkRequestManagement = StratumRuntime.Config.Performance.ChunkRequestManagement;
 
-int stratumChunkBudget = stratumBudgetEnabled ? Math.Max(1, stratumChunkSending.MaxChunksPerServerTick) : int.MaxValue;
-int stratumColumnRequestBudget = stratumGenerationBudgetEnabled ? Math.Max(1, stratumChunkGeneration.MaxColumnRequestsPerServerTick) : int.MaxValue;
+int stratumChunkBudget = stratumBudgetEnabled ? GetStratumAdaptiveChunkSendBudget(stratumChunkSending, serverBudget: true) : int.MaxValue;
+int stratumColumnRequestBudget = stratumGenerationBudgetEnabled ? GetStratumAdaptiveChunkGenerationBudget(stratumChunkGeneration, serverBudget: true) : int.MaxValue;
 ```
 
 Those budgets are consumed as each connected client is processed.
+
+## Adaptive Overload Scaling
+
+Chunk sending and chunk generation can scale down when the recent average server tick exceeds `OverloadTickMs`.
+
+`ChunkSending` defaults:
+
+```csharp
+AdaptiveUnderOverload = true;
+OverloadTickMs = 45;
+OverloadScale = 0.5f;
+OverloadFloorServerTick = 64;
+OverloadFloorClientTick = 8;
+```
+
+`ChunkGeneration` defaults:
+
+```csharp
+AdaptiveUnderOverload = true;
+OverloadTickMs = 45;
+OverloadScale = 0.5f;
+OverloadFloorServerTick = 4;
+OverloadFloorClientTick = 1;
+```
+
+The helper keeps budgets within a bounded range:
+
+```csharp
+int scaled = (int)Math.Floor(baseBudget * config.OverloadScale);
+return Math.Min(baseBudget, Math.Max(floor, scaled));
+```
 
 ## Fairness Rotation Across Clients
 
@@ -39,10 +70,10 @@ clients.Reverse();
 Per-client chunk budget and generation budget are clamped when enabled:
 
 ```csharp
-num2 = Math.Min(num2, Math.Max(1, stratumChunkSending.MaxChunksPerClientTick));
+num2 = Math.Min(num2, GetStratumAdaptiveChunkSendBudget(stratumChunkSending, serverBudget: false));
 num2 = Math.Min(num2, Math.Max(0, stratumChunkBudget));
 
-columnRequestBudget = Math.Min(columnRequestBudget, Math.Max(1, stratumChunkGeneration.MaxColumnRequestsPerClientTick));
+columnRequestBudget = Math.Min(columnRequestBudget, GetStratumAdaptiveChunkGenerationBudget(stratumChunkGeneration, serverBudget: false));
 columnRequestBudget = Math.Min(columnRequestBudget, Math.Max(0, stratumColumnRequestBudget));
 ```
 
@@ -94,10 +125,10 @@ if (RemovePendingStratumChunkColumnRequest(mapChunkIndex))
 
 ## Timing and Stats Hooks
 
-`chunk.pipeline` and `chunk.serialize` timings are recorded, and chunk pipeline counters are sent to `StratumPerformanceStats` via `RecordChunkSendTick(...)`.
+`chunk.pipeline` and `chunk.serialize` timings are recorded, and chunk pipeline counters are sent to `StratumPerformanceStats` via `RecordChunkSendTick(...)`. The performance report also prints whether adaptive chunk send/generation scaling is enabled and the overload threshold/scale.
 
-## Related Files
+## Source of Truth
 
 - `patches/VintagestoryLib/Vintagestory.Server/ServerSystemSendChunks.cs.patch`
-- `sources/VintagestoryLib/Vintagestory/Server/StratumConfig.cs` (`Performance.ChunkSending`, `ChunkGeneration`, `ChunkRequestManagement`)
+- `sources/VintagestoryLib/Vintagestory.Server/StratumConfig.cs` (`Performance.ChunkSending`, `ChunkGeneration`, `ChunkRequestManagement`)
 - `wiki/Performance.md`
