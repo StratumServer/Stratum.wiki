@@ -63,8 +63,8 @@ if (server?.World?.Config != null)
 
 Those keys are synced to clients and can be used by mods to detect Stratum.
 
-## Related Files
+## Source of Truth
 
-- `sources/VintagestoryLib/Vintagestory/Server/ServerSystemStratum.cs`
-- `sources/VintagestoryLib/Vintagestory/Server/StratumConfig.cs`
+- `sources/VintagestoryLib/Vintagestory.Server/ServerSystemStratum.cs`
+- `sources/VintagestoryLib/Vintagestory.Server/StratumConfig.cs`
 - `wiki/Detection-and-Compatibility.md`
