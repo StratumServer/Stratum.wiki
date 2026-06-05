@@ -2,8 +2,8 @@ This page covers the config that reduces load, smooths spikes, and spreads heavy
 
 ## Source of Truth
 
-- Config model: `sources/VintagestoryLib/Vintagestory/Server/StratumConfig.cs` (`StratumPerformanceConfig`)
-- Runtime metrics/timings: `sources/VintagestoryLib/Vintagestory/Server/StratumPerformanceStats.cs`, `sources/VintagestoryLib/Vintagestory/Server/StratumTimings.cs`
+- Config model: `sources/VintagestoryLib/Vintagestory.Server/StratumConfig.cs` (`StratumPerformanceConfig`)
+- Runtime metrics/timings: `sources/VintagestoryLib/Vintagestory.Server/StratumPerformanceStats.cs`, `sources/VintagestoryLib/Vintagestory.Server/StratumTimings.cs`
 - Behavior changes: performance-related files under `patches/`
 
 ## What The Runtime Uses
@@ -35,15 +35,19 @@ if (timerCfg != null && timerCfg.Enabled && stratumActiveTimerPeriodMs == 0
 
 ### Chunk Sending
 
-`ChunkSending` caps how many chunks are sent per server tick and per client tick.
+`ChunkSending` caps how many chunks are sent per server tick and per client tick. When `AdaptiveUnderOverload` is enabled, the caps scale down once recent average tick time exceeds `OverloadTickMs`.
 
 ### Chunk Generation
 
-`ChunkGeneration` caps chunk-column request throughput.
+`ChunkGeneration` caps chunk-column request throughput. It has the same adaptive overload controls as chunk sending, with lower default floors.
 
 ### Chunk Request Management
 
 This keeps stale requests from sitting around forever and adds distance-aware prioritization for moving players.
+
+### Pathfinding
+
+This controls async pathfinding workers, maximum queued path requests, and stale task pruning via `MaxTaskAgeMs`.
 
 ### Pregen
 
@@ -139,7 +143,7 @@ Those are the settings that show up most clearly in the tick profile.
 - [Feature: Selection Raytrace Throttle](https://github.com/trevorftp/Stratum/wiki/Feature:-Selection-Raytrace-Throttle)
 - [Feature: AI Task Scan Throttle](https://github.com/trevorftp/Stratum/wiki/Feature:-AI-Task-Scan-Throttle)
 - [Feature: Body Temperature Tick Throttling](https://github.com/trevorftp/Stratum/wiki/Feature:-Body-Temperature-Tick-Throttling)
-- [Feature: Async Pathfinding Workers and Queue Bound](https://github.com/trevorftp/Stratum/wiki/Feature:-Async-Pathfinding-Workers-and-Queue-Bound)
+- [Feature: Async Pathfinding Workers and Queue Cleanup](https://github.com/trevorftp/Stratum/wiki/Feature:-Async-Pathfinding-Workers-and-Queue-Bound)
 - [Feature: Event Tick Adaptive Throttle](https://github.com/trevorftp/Stratum/wiki/Feature:-Event-Tick-Adaptive-Throttle)
 - [Feature: Timed Despawn Stagger and Budget](https://github.com/trevorftp/Stratum/wiki/Feature:-Timed-Despawn-Stagger-and-Budget)
 - [Feature: Block Tick Smoothing](https://github.com/trevorftp/Stratum/wiki/Feature:-Block-Tick-Smoothing)
