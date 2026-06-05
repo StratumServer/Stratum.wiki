@@ -1,4 +1,4 @@
-This feature expands pathfinding throughput with additional async workers and optional queue bounding.
+This feature expands pathfinding throughput with additional async workers and bounded queue cleanup.
 
 ## Where It Lives
 
@@ -55,6 +55,7 @@ From `Performance.Pathfinding`, it reads:
 - `Async`
 - `WorkerThreads`
 - `MaxQueued`
+- `MaxTaskAgeMs`
 
 If `WorkerThreads <= 0`, it falls back to:
 
@@ -62,26 +63,51 @@ If `WorkerThreads <= 0`, it falls back to:
 workers = Math.Max(2, Environment.ProcessorCount / 2);
 ```
 
-## Queue Bound
+## Queue Bound and Stale Work Cleanup
 
-When `MaxQueued > 0`, the queue is bounded by dropping oldest work under sustained pressure:
+When `MaxQueued > 0`, Stratum prunes the queue before enqueueing more work. It drops obsolete work first:
+
+- tasks already marked finished
+- tasks older than `MaxTaskAgeMs`
+- tasks whose source entity is gone, dead, inactive, or marked for despawn
+
+Only after stale work is removed does it drop oldest remaining useful work to make room.
 
 ```csharp
 if (stratumMaxQueued > 0 && PathfinderTasks.Count >= stratumMaxQueued)
 {
-    PathfinderTasks.TryDequeue(out _);
+    StratumPrunePathfinderQueue(forceOneFreeSlot: true);
 }
 PathfinderTasks.Enqueue(task);
 ```
+
+Workers also skip obsolete tasks when dequeueing:
+
+```csharp
+while (PathfinderTasks.TryDequeue(out PathfinderTask task))
+{
+    if (!StratumIsObsoleteTask(task, out _))
+    {
+        return task;
+    }
+
+    StratumMarkDropped(task);
+}
+```
+
+Pathfinder tasks carry the owning entity id and enqueue time so this cleanup can be precise.
 
 ## Behavior Summary
 
 - Pathfinding stays async.
 - The number of worker threads can scale above one.
-- Queue growth can be capped to avoid unbounded backlog.
+- Queue growth can be capped without spending worker time on stale requests.
+- `MaxTaskAgeMs = 0` disables age-based staleness while leaving owner/finished checks active.
 
-## Related Files
+## Source of Truth
 
 - `patches/VSEssentials/Entity/Pathfinding/PathfindingAsync.cs.patch`
+- `patches/VSEssentials/Entity/Pathfinding/Astar/WaypointsTraverser.cs.patch`
+- `patches/VintagestoryApi/Server/PathfinderTask.cs.patch`
 - `VSEssentials/Entity/Pathfinding/PathfindingAsync.cs`
-- `sources/VintagestoryLib/Vintagestory/Server/StratumConfig.cs` (`Performance.Pathfinding`)
+- `sources/VintagestoryLib/Vintagestory.Server/StratumConfig.cs` (`Performance.Pathfinding`)
