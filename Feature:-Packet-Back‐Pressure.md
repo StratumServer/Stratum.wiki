@@ -1,12 +1,13 @@
-This feature puts a hard budget around packet dispatch on the main thread.
+This feature puts hard budgets around packet enqueue and main-thread dispatch.
 
 ## What It Does
 
-`StratumPacketBackPressure` drains `ClientPackets` with three constraints:
+`StratumPacketBackPressure` protects `ClientPackets` with four constraints:
 
+- max queued packets per client at enqueue time
 - max wall-clock time per tick
 - max packets per client per tick
-- max per-client backlog before optional kick
+- deferred packet requeueing when a client hits its per-tick dispatch cap
 
 The point is fairness and tick stability, not max throughput at any cost.
 
@@ -23,9 +24,23 @@ public bool KickOnQueueOverflow { get; set; } = true;
 public string KickMessage { get; set; } = "Disconnected by Stratum packet back-pressure";
 ```
 
+## Enqueue Guard
+
+`ServerMain` calls `TryRegisterEnqueue(...)` for new connections, disconnects, and parsed client packets before putting them on `ClientPackets`.
+
+```csharp
+if (StratumRuntime.PacketBackPressure.TryRegisterEnqueue(item, out string disconnectReason))
+{
+    ClientPackets.Enqueue(item);
+    return;
+}
+```
+
+That records per-client queue depth immediately, so a flooding client cannot hide behind a slow main-thread drain. If the depth crosses `MaxQueueDepthPerClient`, Stratum rejects that packet at enqueue time and queues a disconnect packet instead.
+
 ## Core Drain Logic
 
-From `StratumPacketBackPressure.DrainAndDispatch(...)`:
+From `StratumPacketBackPressure.DrainAndDispatch(...)`, dispatch still respects wall-clock and per-client caps:
 
 ```csharp
 long start = Stopwatch.GetTimestamp();
@@ -40,14 +55,11 @@ while (true)
     if (served >= perClientCap)
     {
         deferred.Add(pkt);
-        backlogPerClient.TryGetValue(cid, out int backlog);
-        backlog++;
-        backlogPerClient[cid] = backlog;
-        ...
         continue;
     }
 
     dispatch(pkt);
+    MarkPacketFinished(pkt);
     dispatched++;
     servedThisTick[cid] = served + 1;
 }
@@ -64,21 +76,33 @@ for (int i = 0; i < deferredCount; i++)
 
 ## Kick Behavior
 
-If queue overflow kicking is enabled and a client's backlog crosses the threshold, the drain loop can kick that client once per tick.
+If queue overflow kicking is enabled and a client's tracked queue depth crosses the threshold, the enqueue guard rejects that packet and schedules a disconnect packet with `KickMessage`.
 
 ```csharp
-if (bp.KickOnQueueOverflow && backlog > queueKick && pkt.client != null)
+if (queued > queueKick)
 {
-    kick(pkt.client, ...);
+    totalRejectedAtEnqueue++;
+    disconnectReason = bp.KickOnQueueOverflow ? bp.KickMessage : null;
+    return false;
 }
 ```
 
 ## Integration Point
 
-`ServerMain` uses this through `StratumRuntime.PacketBackPressure.DrainAndDispatch(...)` instead of unbounded queue drain.
+`ServerMain` uses `EnqueueStratumClientPacket(...)` for enqueue-time accounting and `StratumRuntime.PacketBackPressure.DrainAndDispatch(...)` instead of unbounded queue drain.
 
-## Related Files
+## Runtime Report
 
-- `sources/VintagestoryLib/Vintagestory/Server/StratumPacketBackPressure.cs`
-- `sources/VintagestoryLib/Vintagestory/Server/StratumConfig.cs` (`StratumPacketBackPressureConfig`)
+The packet report includes enqueue rejections and queue-depth telemetry:
+
+```text
+rejectedAtEnqueue=...
+queueDepth=...
+peakQueueDepth=...
+```
+
+## Source of Truth
+
+- `sources/VintagestoryLib/Vintagestory.Server/StratumPacketBackPressure.cs`
+- `sources/VintagestoryLib/Vintagestory.Server/StratumConfig.cs` (`StratumPacketBackPressureConfig`)
 - `patches/VintagestoryLib/Vintagestory.Server/ServerMain.cs.patch`
