@@ -79,8 +79,8 @@ The patch also avoids per-tick key list allocation for single delayed block call
 private List<BlockPos> singleDelayedCallbackBlockKeys = new List<BlockPos>();
 ```
 
-## Related Files
+## Source of Truth
 
 - `patches/VintagestoryLib/Vintagestory.Common/EventManager.cs.patch`
 - `VintagestoryLib/Vintagestory.Common/EventManager.cs`
-- `sources/VintagestoryLib/Vintagestory/Server/StratumConfig.cs` (`Performance.EventTick`)
+- `sources/VintagestoryLib/Vintagestory.Server/StratumConfig.cs` (`Performance.EventTick`)
