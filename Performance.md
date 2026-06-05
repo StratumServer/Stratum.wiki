@@ -41,6 +41,15 @@ if (timerCfg != null && timerCfg.Enabled && stratumActiveTimerPeriodMs == 0
 
 `ChunkGeneration` caps chunk-column request throughput. It has the same adaptive overload controls as chunk sending, with lower default floors.
 
+### Join Pressure
+
+`Join` adds two safe controls for heavy login periods:
+
+- `CacheStartupPackets`: caches startup packet payloads (world metadata and server identification) so repeated joins do not rebuild the same bytes every time.
+- `MaxQueueAdmissionsPerPass`: limits how many queued clients are admitted into the expensive join path per pass.
+
+Cache use is skipped when server config is dirty so stale packets are not reused. Identification cache keys include mod whitelist/blacklist data and Stratum client mod policy values.
+
 ### Chunk Request Management
 
 This keeps stale requests from sitting around forever and adds distance-aware prioritization for moving players.
