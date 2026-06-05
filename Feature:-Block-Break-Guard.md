@@ -81,7 +81,7 @@ Result behavior:
 
 ## Related Code
 
-- `sources/VintagestoryLib/Vintagestory/Server/StratumBlockBreakGuard.cs`
-- `sources/VintagestoryLib/Vintagestory/Server/StratumConfig.cs` (`StratumBlockBreakGuardsConfig`)
+- `sources/VintagestoryLib/Vintagestory.Server/StratumBlockBreakGuard.cs`
+- `sources/VintagestoryLib/Vintagestory.Server/StratumConfig.cs` (`StratumBlockBreakGuardsConfig`)
 - `StratumServer/stratum.default.json`
-- `sources/VintagestoryLib/Vintagestory/Server/CmdStratum.cs` (`/stratum packets` report)
+- `sources/VintagestoryLib/Vintagestory.Server/CmdStratum.cs` (`/stratum packets` report)
