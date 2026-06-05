@@ -2,9 +2,9 @@ This page covers Stratum controls that protect the server from bad or abusive cl
 
 ## Source of Truth
 
-- Config model: `sources/VintagestoryLib/Vintagestory/Server/StratumConfig.cs` (hardening-related sections)
-- Runtime guards: `sources/VintagestoryLib/Vintagestory/Server/StratumPacketLimiter.cs`, `sources/VintagestoryLib/Vintagestory/Server/StratumPacketBackPressure.cs`, `sources/VintagestoryLib/Vintagestory/Server/StratumBlockBreakGuard.cs`, `sources/VintagestoryLib/Vintagestory/Server/StratumLoginProtection.cs`, `sources/VintagestoryLib/Vintagestory/Server/StratumPlayerPrivacy.cs`
-- Hook/wiring: `sources/VintagestoryLib/Vintagestory/Server/StratumRuntime.cs`, `sources/VintagestoryLib/Vintagestory/Server/ServerSystemStratum.cs`, related `patches/` entries
+- Config model: `sources/VintagestoryLib/Vintagestory.Server/StratumConfig.cs` (hardening-related sections)
+- Runtime guards: `sources/VintagestoryLib/Vintagestory.Server/StratumPacketLimiter.cs`, `sources/VintagestoryLib/Vintagestory.Server/StratumPacketBackPressure.cs`, `sources/VintagestoryLib/Vintagestory.Server/StratumBlockBreakGuard.cs`, `sources/VintagestoryLib/Vintagestory.Server/StratumLoginProtection.cs`, `sources/VintagestoryLib/Vintagestory.Server/StratumPlayerPrivacy.cs`
+- Hook/wiring: `sources/VintagestoryLib/Vintagestory.Server/StratumRuntime.cs`, `sources/VintagestoryLib/Vintagestory.Server/ServerSystemStratum.cs`, related `patches/` entries
 
 The canonical config model is `StratumConfig` and runtime wiring starts in `StratumRuntime` and `ServerSystemStratum`.
 
