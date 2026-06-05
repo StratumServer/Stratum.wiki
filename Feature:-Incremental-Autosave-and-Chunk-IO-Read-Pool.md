@@ -91,8 +91,8 @@ Incremental flush activity is reported via:
 StratumRuntime.PerformanceStats.RecordIncrementalSaveFlush(...)
 ```
 
-## Related Files
+## Source of Truth
 
 - `patches/VintagestoryLib/Vintagestory.Server/ServerSystemLoadAndSaveGame.cs.patch`
-- `sources/VintagestoryLib/Vintagestory/Server/StratumConfig.cs` (`Performance.AutoSave`, `Performance.ChunkIo`)
+- `sources/VintagestoryLib/Vintagestory.Server/StratumConfig.cs` (`Performance.AutoSave`, `Performance.ChunkIo`)
 - `wiki/Performance.md`
