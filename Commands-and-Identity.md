@@ -2,10 +2,10 @@ This page covers the config that changes commands, chat presentation, nametags, 
 
 ## Source of Truth
 
-- Config model: `sources/VintagestoryLib/Vintagestory/Server/StratumConfig.cs` (`Commands`, `Chat`, `Theme`, `Nametags`)
-- Command runtime: `sources/VintagestoryLib/Vintagestory/Server/CmdStratum.cs`, `CmdStratumEssentials.cs`, `CmdStratumStaffCommands.cs`, `StratumCommandText.cs`
-- Presentation/runtime helpers: `sources/VintagestoryLib/Vintagestory/Server/StratumChatFormatter.cs`, `StratumServerTheme.cs`, `StratumNametags.cs`
-- Identity wiring: `sources/VintagestoryLib/Vintagestory/Server/ServerSystemStratum.cs`
+- Config model: `sources/VintagestoryLib/Vintagestory.Server/StratumConfig.cs` (`Commands`, `Chat`, `Theme`, `Nametags`)
+- Command runtime: `sources/VintagestoryLib/Vintagestory.Server/CmdStratum.cs`, `CmdStratumEssentials.cs`, `CmdStratumStaffCommands.cs`, `StratumCommandText.cs`
+- Presentation/runtime helpers: `sources/VintagestoryLib/Vintagestory.Server/StratumChatFormatter.cs`, `StratumServerTheme.cs`, `StratumNametags.cs`
+- Identity wiring: `sources/VintagestoryLib/Vintagestory.Server/ServerSystemStratum.cs`
 
 ## Command Root
 
