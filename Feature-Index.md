@@ -52,6 +52,11 @@ This page maps Stratum config sections to implementation files and patch files.
 - Config: `Performance.ChunkSending`, `ChunkGeneration`, `ChunkRequestManagement`
 - Patches: `patches/VintagestoryLib/Vintagestory.Server/ServerSystemSendChunks.cs.patch`, `ServerMain.cs.patch`, chunk-system patches
 
+### Join pressure controls
+- Config: `Performance.Join.CacheStartupPackets`, `Performance.Join.MaxQueueAdmissionsPerPass`
+- Runtime/Patches: `patches/VintagestoryLib/Vintagestory.Server/ServerMain.cs.patch`
+- Config model: `sources/VintagestoryLib/Vintagestory.Server/StratumConfig.cs`
+
 ### Entity and physics systems
 - Config: `Performance.Physics`, `EntityTicking`, `EntityCollisions`
 - Patches: `patches/VintagestoryLib/Vintagestory.Server/PhysicsManager.cs.patch`, `ServerSystemEntitySimulation.cs.patch`, `patches/VSEssentials/Entity/Behavior/BehaviorRepulseAgents.cs.patch`
