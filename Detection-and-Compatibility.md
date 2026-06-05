@@ -2,9 +2,9 @@ This page covers how other mods should detect Stratum and what Stratum is doing 
 
 ## Source of Truth
 
-- Identity keys set in `sources/VintagestoryLib/Vintagestory/Server/ServerSystemStratum.cs`
-- Runtime/config entry points in `sources/VintagestoryLib/Vintagestory/Server/StratumRuntime.cs` and `StratumConfig.cs`
-- Compatibility-sensitive behavior in `patches/` and runtime helpers under `sources/VintagestoryLib/Vintagestory/Server/`
+- Identity keys set in `sources/VintagestoryLib/Vintagestory.Server/ServerSystemStratum.cs`
+- Runtime/config entry points in `sources/VintagestoryLib/Vintagestory.Server/StratumRuntime.cs` and `StratumConfig.cs`
+- Compatibility-sensitive behavior in `patches/` and runtime helpers under `sources/VintagestoryLib/Vintagestory.Server/`
 
 ## Detecting Stratum
 
