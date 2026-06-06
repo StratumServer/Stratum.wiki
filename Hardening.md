@@ -80,6 +80,9 @@ public int ViolationWindowSeconds { get; set; } = 20;
 public float RequiredProgressRatio { get; set; } = 0.5f;
 public float GraceSeconds { get; set; } = 0.5f;
 public float MinimumTrackedBreakSeconds { get; set; } = 0.5f;
+public float PartialProgressRetentionSeconds { get; set; } = 8f;
+public float MaxRememberedProgressRatio { get; set; } = 0.95f;
+public int MaxRememberedPartialBreaksPerClient { get; set; } = 24;
 ```
 
 Fast or trivial breaks can be accepted without tracked-progress checks:
@@ -90,6 +93,8 @@ if (resistance <= 0f || expectedBreakSeconds <= Math.Max(0f, config.MinimumTrack
     return true;
 }
 ```
+
+Partial progress is remembered for a short window after the player stops mining or changes target. This covers normal vanilla partial block damage without accepting stale progress forever.
 
 Violation window and kick threshold are enforced by per-client rolling state:
 
