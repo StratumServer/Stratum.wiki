@@ -1,4 +1,4 @@
-This feature set controls chunk pipeline pressure with explicit budgets, fairness rotation, and stale-request cleanup.
+This feature set controls chunk pipeline pressure with explicit budgets, fair per-player sends, outbound pressure checks, and stale-request cleanup.
 
 ## Where It Lives
 
@@ -65,6 +65,20 @@ clients.Reverse(offset, count - offset);
 clients.Reverse();
 ```
 
+When `ChunkSending.FairSchedulingEnabled` is on, Stratum also sorts that rotated list by recent chunks sent in the current fairness window. Players with fewer recent sends go first, then lower current chunk radius wins ties. This is mainly for events, server opens, and mass travel where several players are requesting chunks at once.
+
+Config:
+
+- `FairSchedulingEnabled`
+- `FairWindowMilliseconds`
+- `NearRingRadiusChunks`
+
+The report shows near/far sends as:
+
+```text
+Fairness: lastNearFar=... totalNearFar=...
+```
+
 ## Per-Client Budget Application
 
 Per-client chunk budget and generation budget are clamped when enabled:
@@ -78,6 +92,32 @@ columnRequestBudget = Math.Min(columnRequestBudget, Math.Max(0, stratumColumnReq
 ```
 
 When the request budget is exhausted and a new column would be needed, the tick records deferred generation.
+
+## Outbound Pressure Checks
+
+Stratum tracks pending TCP sends on `TcpNetConnection`:
+
+```csharp
+public int PendingSendCount => Volatile.Read(ref pendingSendCount);
+public long PendingSendBytes => Interlocked.Read(ref pendingSendBytes);
+```
+
+If a client is already backed up, `ChunkSending.OutboundPressureEnabled` can reduce that client's chunk budget for the tick. This is per client, not global, so one slow connection should not force everyone else down.
+
+Config:
+
+- `OutboundPressurePendingSendsSoftLimit`
+- `OutboundPressurePendingSendsHardLimit`
+- `OutboundPressurePendingBytesSoftLimit`
+- `OutboundPressurePendingBytesHardLimit`
+- `OutboundPressureScale`
+- `OutboundPressureMinimumClientBudget`
+
+The report shows skipped sends as:
+
+```text
+skippedClient=... skippedServer=... skippedPressure=...
+```
 
 ## Movement-Aware Chunk Candidate Priority
 
@@ -98,11 +138,23 @@ This only activates when:
 
 ## Tracked Pending Requests and Stale Cancellation
 
-Stratum tracks chunk-column requests it enqueues:
+Stratum tracks chunk-column requests it enqueues and who still wants them:
 
 ```csharp
-stratumTrackedChunkColumnRequests[mapChunkIndex] = new StratumTrackedChunkColumnRequest(chunkX, chunkZ, server.ElapsedMilliseconds);
+request.MarkWanted(client.Id, distanceRing, nowMs);
+request.State = state;
 ```
+
+Each tracked request keeps:
+
+- chunk column position
+- first requested time
+- last wanted time
+- requesting client ids
+- approximate distance ring per requester
+- state such as deferred, queued, worker-owned, loaded/sent, or cancelled
+
+The stale-cancel path checks the recorded requesters first. If another connected player still has that column within view range plus `MaxDistanceBeyondViewChunks`, the request stays queued.
 
 Cleanup runs on an interval and can cancel requests that are old and no longer near any connected player:
 
@@ -125,10 +177,24 @@ if (RemovePendingStratumChunkColumnRequest(mapChunkIndex))
 
 ## Timing and Stats Hooks
 
-`chunk.pipeline` and `chunk.serialize` timings are recorded, and chunk pipeline counters are sent to `StratumPerformanceStats` via `RecordChunkSendTick(...)`. The performance report also prints whether adaptive chunk send/generation scaling is enabled and the overload threshold/scale.
+`chunk.pipeline` and `chunk.serialize` timings are recorded, and chunk pipeline counters are sent to `StratumPerformanceStats` via `RecordChunkSendTick(...)`.
+
+The performance report includes:
+
+- last and total chunks sent
+- deferred clients
+- client-cap skips
+- server-cap skips
+- outbound-pressure skips
+- near/far sends
+- tracked wanted columns
+- wanted-by links
+- shared column requests
+- worker-owned tracked requests
 
 ## Source of Truth
 
 - `patches/VintagestoryLib/Vintagestory.Server/ServerSystemSendChunks.cs.patch`
+- `patches/VintagestoryLib/Vintagestory.Server.Network/TcpNetConnection.cs.patch`
 - `sources/VintagestoryLib/Vintagestory.Server/StratumConfig.cs` (`Performance.ChunkSending`, `ChunkGeneration`, `ChunkRequestManagement`)
 - `wiki/Performance.md`
