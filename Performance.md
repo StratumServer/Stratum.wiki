@@ -37,6 +37,22 @@ if (timerCfg != null && timerCfg.Enabled && stratumActiveTimerPeriodMs == 0
 
 `ChunkSending` caps how many chunks are sent per server tick and per client tick. When `AdaptiveUnderOverload` is enabled, the caps scale down once recent average tick time exceeds `OverloadTickMs`.
 
+It also controls fair per-player scheduling:
+
+- `FairSchedulingEnabled`: sorts players by recent chunks sent so busy joins and mass travel do not always favor whoever happens to be first in the client list.
+- `FairWindowMilliseconds`: window used for recent per-player send counts.
+- `NearRingRadiusChunks`: split point for near/far chunk send metrics.
+
+Outbound pressure controls can reduce a single player's chunk send budget when that client's TCP sends are already backed up:
+
+- `OutboundPressureEnabled`
+- `OutboundPressurePendingSendsSoftLimit`
+- `OutboundPressurePendingSendsHardLimit`
+- `OutboundPressurePendingBytesSoftLimit`
+- `OutboundPressurePendingBytesHardLimit`
+- `OutboundPressureScale`
+- `OutboundPressureMinimumClientBudget`
+
 ### Chunk Generation
 
 `ChunkGeneration` caps chunk-column request throughput. It has the same adaptive overload controls as chunk sending, with lower default floors.
@@ -54,9 +70,20 @@ Cache use is skipped when server config is dirty so stale packets are not reused
 
 This keeps stale requests from sitting around forever and adds distance-aware prioritization for moving players.
 
+Stratum tracks which clients still want each pending chunk column before cancelling stale work. A chunk request can be kept if another player still needs it, even if the first player moved away. The performance report shows tracked wanted columns, wanted-by links, shared requests, and worker-owned tracked requests.
+
 ### Pathfinding
 
 This controls async pathfinding workers, maximum queued path requests, and stale task pruning via `MaxTaskAgeMs`.
+
+Queue pressure options now let Stratum prioritize near-player path work and drop far, stale, ownerless, or finished work before useful work:
+
+- `PriorityEnabled`
+- `PriorityQueueThreshold`
+- `FarTaskDistanceBlocks`
+- `DropFarTasksUnderPressure`
+- `FailureCooldownAfterFailures`
+- `FailureCooldownMs`
 
 ### Pregen
 
@@ -68,7 +95,7 @@ This limits random ticks and block game tick listeners by distance.
 
 ### Physics
 
-This handles activation ranges, catch-up ticks, and overloaded tick behavior.
+This handles activation ranges, catch-up ticks, and overloaded tick behavior. The old periodic `PhysicsManager tickables=...` debug notification has been removed; use timings and `/stratum performance` instead.
 
 ### Entity Ticking
 
@@ -115,7 +142,9 @@ The comment in `StratumConfig` says why this exists:
 These are the main patch files that use the performance config:
 
 - `patches/VintagestoryLib/Vintagestory.Server/ServerMain.cs.patch`
+- `sources/VintagestoryLib/Vintagestory.Server/StratumConfig.cs`
 - `patches/VintagestoryLib/Vintagestory.Server/ServerSystemSendChunks.cs.patch`
+- `patches/VintagestoryLib/Vintagestory.Server.Network/TcpNetConnection.cs.patch`
 - `patches/VintagestoryLib/Vintagestory.Server/ServerSystemEntitySimulation.cs.patch`
 - `patches/VintagestoryLib/Vintagestory.Server/ServerSystemBlockSimulation.cs.patch`
 - `patches/VintagestoryLib/Vintagestory.Server/PhysicsManager.cs.patch`
@@ -126,6 +155,9 @@ These are the main patch files that use the performance config:
 - `patches/VSEssentials/Entity/Behavior/BehaviorRepulseAgents.cs.patch`
 - `patches/VSEssentials/Entity/Behavior/BehaviorDespawn.cs.patch`
 - `patches/VSEssentials/Entity/AI/AiTaskManager.cs.patch`
+- `patches/VSEssentials/Entity/Pathfinding/PathfindingAsync.cs.patch`
+- `patches/VSEssentials/Entity/Pathfinding/Astar/WaypointsTraverser.cs.patch`
+- `patches/VintagestoryApi/Server/PathfinderTask.cs.patch`
 - `patches/VSSurvivalMod/Entity/Behavior/BehaviorBodyTemperature.cs.patch`
 - `patches/VintagestoryApi/Common/BlockEntity.cs.patch`
 
