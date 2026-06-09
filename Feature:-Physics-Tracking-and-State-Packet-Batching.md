@@ -91,7 +91,11 @@ It also records section timings such as:
 - `physics.sendSpawns`
 - `physics.manager`
 
-## Related Files
+## Debug Logging
+
+The old periodic `PhysicsManager tickables=...` notification is disabled. It was useful while tuning the parallel threshold, but it made normal server logs noisy. Use `/stratum timings` and `/stratum performance` for current physics and chunk pressure checks.
+
+## Source of Truth
 
 - `patches/VintagestoryLib/Vintagestory.Server/PhysicsManager.cs.patch`
 - `VintagestoryLib/Vintagestory.Server/PhysicsManager.cs`
