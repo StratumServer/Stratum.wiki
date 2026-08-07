@@ -36,3 +36,13 @@ Each page should map behavior to one or more of:
 ## Writing Rule
 
 If a statement cannot be tied to config/runtime/patch code, treat it as a hypothesis and do not write it as fact.
+
+## Page Naming Rule
+
+Wiki page titles become filenames in the wiki git repo, so keep them clonable on Windows:
+
+- Do not use `<`, `>`, `:`, `"`, `/`, `\`, `|`, `?`, or `*`.
+- Do not end a title with a space or a dot.
+- Do not use reserved Windows device names (`CON`, `PRN`, `AUX`, `NUL`, `COM1`-`COM9`, `LPT1`-`LPT9`).
+
+A title containing any of these makes `git clone` of this wiki fail with `error: invalid path` on Windows.
