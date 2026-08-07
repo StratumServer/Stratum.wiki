@@ -54,6 +54,6 @@ When integrating other mods with Stratum:
 
 ## Related References
 
-- [Commands and Identity](https://github.com/trevorftp/Stratum/wiki/Commands-and-Identity)
-- [Server Config](https://github.com/trevorftp/Stratum/wiki/Server-Config)
-- [Feature Index](https://github.com/trevorftp/Stratum/wiki/Feature-Index)
+- [Commands and Identity](https://github.com/StratumServer/Stratum/wiki/Commands-and-Identity)
+- [Server Config](https://github.com/StratumServer/Stratum/wiki/Server-Config)
+- [Feature Index](https://github.com/StratumServer/Stratum/wiki/Feature-Index)

@@ -98,6 +98,6 @@ Stratum touches startup, packet pipeline, chunk I/O, entity simulation, identity
 
 ## Related Pages
 
-- [Home](https://github.com/trevorftp/Stratum/wiki/Home)
-- [Detection and Compatibility](https://github.com/trevorftp/Stratum/wiki/Detection-and-Compatibility)
-- [Hardening](https://github.com/trevorftp/Stratum/wiki/Hardening)
+- [Home](https://github.com/StratumServer/Stratum/wiki/Home)
+- [Detection and Compatibility](https://github.com/StratumServer/Stratum/wiki/Detection-and-Compatibility)
+- [Hardening](https://github.com/StratumServer/Stratum/wiki/Hardening)

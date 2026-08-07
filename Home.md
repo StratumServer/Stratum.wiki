@@ -4,13 +4,13 @@ Start with the config pages, then use the feature deep dives for patch-level beh
 
 ## Pages
 
-- [Server Config](https://github.com/trevorftp/Stratum/wiki/Server-Config)
-- [Feature Index](https://github.com/trevorftp/Stratum/wiki/Feature-Index)
-- [Performance](https://github.com/trevorftp/Stratum/wiki/Performance)
-- [Hardening](https://github.com/trevorftp/Stratum/wiki/Hardening)
-- [Commands and Identity](https://github.com/trevorftp/Stratum/wiki/Commands-and-Identity)
-- [Detection and Compatibility](https://github.com/trevorftp/Stratum/wiki/Detection-and-Compatibility)
-- [Why Not Harmony](https://github.com/trevorftp/Stratum/wiki/Why-Not-Harmony)
+- [Server Config](https://github.com/StratumServer/Stratum/wiki/Server-Config)
+- [Feature Index](https://github.com/StratumServer/Stratum/wiki/Feature-Index)
+- [Performance](https://github.com/StratumServer/Stratum/wiki/Performance)
+- [Hardening](https://github.com/StratumServer/Stratum/wiki/Hardening)
+- [Commands and Identity](https://github.com/StratumServer/Stratum/wiki/Commands-and-Identity)
+- [Detection and Compatibility](https://github.com/StratumServer/Stratum/wiki/Detection-and-Compatibility)
+- [Why Not Harmony](https://github.com/StratumServer/Stratum/wiki/Why-Not-Harmony)
 
 ## Source of Truth
 
@@ -26,12 +26,12 @@ Each page should map behavior to one or more of:
 
 ## Reading Order
 
-1. [Server Config](https://github.com/trevorftp/Stratum/wiki/Server-Config)
-2. [Feature Index](https://github.com/trevorftp/Stratum/wiki/Feature-Index)
-3. [Performance](https://github.com/trevorftp/Stratum/wiki/Performance)
-4. [Hardening](https://github.com/trevorftp/Stratum/wiki/Hardening)
-5. [Commands and Identity](https://github.com/trevorftp/Stratum/wiki/Commands-and-Identity)
-6. [Detection and Compatibility](https://github.com/trevorftp/Stratum/wiki/Detection-and-Compatibility)
+1. [Server Config](https://github.com/StratumServer/Stratum/wiki/Server-Config)
+2. [Feature Index](https://github.com/StratumServer/Stratum/wiki/Feature-Index)
+3. [Performance](https://github.com/StratumServer/Stratum/wiki/Performance)
+4. [Hardening](https://github.com/StratumServer/Stratum/wiki/Hardening)
+5. [Commands and Identity](https://github.com/StratumServer/Stratum/wiki/Commands-and-Identity)
+6. [Detection and Compatibility](https://github.com/StratumServer/Stratum/wiki/Detection-and-Compatibility)
 
 ## Writing Rule
 
