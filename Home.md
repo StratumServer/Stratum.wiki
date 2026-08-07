@@ -10,7 +10,7 @@ Start with the config pages, then use the feature deep dives for patch-level beh
 - [Hardening](https://github.com/StratumServer/Stratum/wiki/Hardening)
 - [Commands and Identity](https://github.com/StratumServer/Stratum/wiki/Commands-and-Identity)
 - [Detection and Compatibility](https://github.com/StratumServer/Stratum/wiki/Detection-and-Compatibility)
-- [Why Not Harmony](https://github.com/StratumServer/Stratum/wiki/Why-Not-Harmony)
+- [Why Stratum Is a Fork](https://github.com/StratumServer/Stratum/wiki/Why-Stratum-Is-a-Fork)
 
 ## Source of Truth
 
