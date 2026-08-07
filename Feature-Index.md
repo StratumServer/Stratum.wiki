@@ -5,25 +5,25 @@ This page maps Stratum config sections to implementation files and patch files.
 - Config model: `sources/VintagestoryLib/Vintagestory.Server/StratumConfig.cs`
 - Runtime wiring: `sources/VintagestoryLib/Vintagestory.Server/StratumRuntime.cs`, `sources/VintagestoryLib/Vintagestory.Server/ServerSystemStratum.cs`
 - Patch behavior: files under `patches/`
-- Link format: GitHub wiki page URLs (for example `Feature:-AI-Task-Scan-Throttle`)
+- Link format: GitHub wiki page URLs (for example `Feature-AI-Task-Scan-Throttle`)
 
 ## Deep Dives
 
-- [Feature: Packet Back-Pressure](https://github.com/trevorftp/Stratum/wiki/Feature:-Packet-Back-Pressure)
-- [Feature: Entity Partition Reuse](https://github.com/trevorftp/Stratum/wiki/Feature:-Entity-Partition-Reuse)
-- [Feature: Repulse-Agents Gate and Collision Cap](https://github.com/trevorftp/Stratum/wiki/Feature:-Repulse-Agents-Gate-and-Collision-Cap)
-- [Feature: Selection Raytrace Throttle](https://github.com/trevorftp/Stratum/wiki/Feature:-Selection-Raytrace-Throttle)
-- [Feature: Timed Despawn Stagger and Budget](https://github.com/trevorftp/Stratum/wiki/Feature:-Timed-Despawn-Stagger-and-Budget)
-- [Feature: AI Task Scan Throttle](https://github.com/trevorftp/Stratum/wiki/Feature:-AI-Task-Scan-Throttle)
-- [Feature: Event Tick Adaptive Throttle](https://github.com/trevorftp/Stratum/wiki/Feature:-Event-Tick-Adaptive-Throttle)
-- [Feature: Startup Wiring and Timer Resolution](https://github.com/trevorftp/Stratum/wiki/Feature:-Startup-Wiring-and-Timer-Resolution)
-- [Feature: Chunk Send and Request Management](https://github.com/trevorftp/Stratum/wiki/Feature:-Chunk-Send-and-Request-Management)
-- [Feature: Async Pathfinding Workers and Queue Cleanup](https://github.com/trevorftp/Stratum/wiki/Feature:-Async-Pathfinding-Workers-and-Queue-Bound)
-- [Feature: Incremental Autosave and Chunk IO Read Pool](https://github.com/trevorftp/Stratum/wiki/Feature:-Incremental-Autosave-and-Chunk-IO-Read-Pool)
-- [Feature: Body Temperature Tick Throttling](https://github.com/trevorftp/Stratum/wiki/Feature:-Body-Temperature-Tick-Throttling)
-- [Feature: Block Tick Smoothing](https://github.com/trevorftp/Stratum/wiki/Feature:-Block-Tick-Smoothing)
-- [Feature: Physics Tracking and State Packet Batching](https://github.com/trevorftp/Stratum/wiki/Feature:-Physics-Tracking-and-State-Packet-Batching)
-- [Feature: Block Break Guard](https://github.com/trevorftp/Stratum/wiki/Feature:-Block-Break-Guard)
+- [Feature: Packet Back-Pressure](https://github.com/trevorftp/Stratum/wiki/Feature-Packet-Back-Pressure)
+- [Feature: Entity Partition Reuse](https://github.com/trevorftp/Stratum/wiki/Feature-Entity-Partition-Reuse)
+- [Feature: Repulse-Agents Gate and Collision Cap](https://github.com/trevorftp/Stratum/wiki/Feature-Repulse-Agents-Gate-and-Collision-Cap)
+- [Feature: Selection Raytrace Throttle](https://github.com/trevorftp/Stratum/wiki/Feature-Selection-Raytrace-Throttle)
+- [Feature: Timed Despawn Stagger and Budget](https://github.com/trevorftp/Stratum/wiki/Feature-Timed-Despawn-Stagger-and-Budget)
+- [Feature: AI Task Scan Throttle](https://github.com/trevorftp/Stratum/wiki/Feature-AI-Task-Scan-Throttle)
+- [Feature: Event Tick Adaptive Throttle](https://github.com/trevorftp/Stratum/wiki/Feature-Event-Tick-Adaptive-Throttle)
+- [Feature: Startup Wiring and Timer Resolution](https://github.com/trevorftp/Stratum/wiki/Feature-Startup-Wiring-and-Timer-Resolution)
+- [Feature: Chunk Send and Request Management](https://github.com/trevorftp/Stratum/wiki/Feature-Chunk-Send-and-Request-Management)
+- [Feature: Async Pathfinding Workers and Queue Cleanup](https://github.com/trevorftp/Stratum/wiki/Feature-Async-Pathfinding-Workers-and-Queue-Bound)
+- [Feature: Incremental Autosave and Chunk IO Read Pool](https://github.com/trevorftp/Stratum/wiki/Feature-Incremental-Autosave-and-Chunk-IO-Read-Pool)
+- [Feature: Body Temperature Tick Throttling](https://github.com/trevorftp/Stratum/wiki/Feature-Body-Temperature-Tick-Throttling)
+- [Feature: Block Tick Smoothing](https://github.com/trevorftp/Stratum/wiki/Feature-Block-Tick-Smoothing)
+- [Feature: Physics Tracking and State Packet Batching](https://github.com/trevorftp/Stratum/wiki/Feature-Physics-Tracking-and-State-Packet-Batching)
+- [Feature: Block Break Guard](https://github.com/trevorftp/Stratum/wiki/Feature-Block-Break-Guard)
 
 ## Hardening
 

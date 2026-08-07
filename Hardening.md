@@ -61,7 +61,7 @@ public int MaxQueueDepthPerClient { get; set; } = 2000;
 public bool KickOnQueueOverflow { get; set; } = true;
 ```
 
-See deep dive: [Feature: Packet Back-Pressure](https://github.com/trevorftp/Stratum/wiki/Feature:-Packet-Back-Pressure).
+See deep dive: [Feature: Packet Back-Pressure](https://github.com/trevorftp/Stratum/wiki/Feature-Packet-Back-Pressure).
 
 ## Block Break Guards
 
@@ -103,7 +103,7 @@ state.RegisterViolation(now, Math.Max(1, config.ViolationWindowSeconds));
 shouldKick = config.KickViolations && config.KickAfterViolations > 0 && state.ViolationsInWindow >= config.KickAfterViolations;
 ```
 
-See deep dive: [Feature: Block Break Guard](https://github.com/trevorftp/Stratum/wiki/Feature:-Block-Break-Guard).
+See deep dive: [Feature: Block Break Guard](https://github.com/trevorftp/Stratum/wiki/Feature-Block-Break-Guard).
 
 ## Client Mod Policy
 
@@ -175,8 +175,8 @@ And disclosure decisions are made in `AllowMapPinDisclosure(...)` and `Coordinat
 
 ## Related References
 
-- [Feature: Packet Back-Pressure](https://github.com/trevorftp/Stratum/wiki/Feature:-Packet-Back-Pressure)
-- [Feature: Block Break Guard](https://github.com/trevorftp/Stratum/wiki/Feature:-Block-Break-Guard)
+- [Feature: Packet Back-Pressure](https://github.com/trevorftp/Stratum/wiki/Feature-Packet-Back-Pressure)
+- [Feature: Block Break Guard](https://github.com/trevorftp/Stratum/wiki/Feature-Block-Break-Guard)
 
 For commands/chat/theme/nametags/identity, see [Commands and Identity](https://github.com/trevorftp/Stratum/wiki/Commands-and-Identity).
 

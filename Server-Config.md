@@ -113,5 +113,5 @@ If you want to understand what a setting does, the order is:
 ## Related References
 
 - [Feature Index](https://github.com/trevorftp/Stratum/wiki/Feature-Index)
-- [Feature: Startup Wiring and Timer Resolution](https://github.com/trevorftp/Stratum/wiki/Feature:-Startup-Wiring-and-Timer-Resolution)
+- [Feature: Startup Wiring and Timer Resolution](https://github.com/trevorftp/Stratum/wiki/Feature-Startup-Wiring-and-Timer-Resolution)
 - [Detection and Compatibility](https://github.com/trevorftp/Stratum/wiki/Detection-and-Compatibility)
