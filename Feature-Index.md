@@ -24,6 +24,7 @@ This page maps Stratum config sections to implementation files and patch files.
 - [Feature: Block Tick Smoothing](https://github.com/StratumServer/Stratum/wiki/Feature-Block-Tick-Smoothing)
 - [Feature: Physics Tracking and State Packet Batching](https://github.com/StratumServer/Stratum/wiki/Feature-Physics-Tracking-and-State-Packet-Batching)
 - [Feature: Block Break Guard](https://github.com/StratumServer/Stratum/wiki/Feature-Block-Break-Guard)
+- [Feature: Kit Creator](https://github.com/StratumServer/Stratum/wiki/Feature-Kit-Creator)
 
 ## Hardening
 
