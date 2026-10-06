@@ -12,12 +12,12 @@ Stratum is a server-side fork of Vintage Story. You run it in place of the stand
 
 1. Download the Stratum release for your game version from the [Releases page](https://github.com/StratumServer/Stratum/releases).
 2. Extract it into its own directory.
-3. Start the server once. Stratum creates three config files on first boot:
+3. Start the server once. Stratum creates three config files:
    - `stratum.json`: main config (hardening, packet limits, chat, theme, nametags, login protection, player privacy, and more).
    - `stratum-commands.json`: controls which commands are registered and what privilege each requires.
    - `stratum-performance.json`: performance tuning (chunk sending, entity ticking, autosave smoothing, and so on).
 
-These files are created in the same directory as `serverconfig.json`. On a first boot, Stratum writes the defaults and logs a startup summary to the server console.
+These files live in the same directory as `serverconfig.json`. On first boot, Stratum writes the defaults. On every subsequent boot or `/stratum reload`, it reads the files and writes them back out. If you edit a file by hand, do it while the server is stopped, or use `/stratum reload` immediately after to pick up the change before the next save overwrites it.
 
 ---
 
