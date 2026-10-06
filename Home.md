@@ -14,6 +14,7 @@ Start here if you are setting up a server for the first time, then use the comma
 - [Commands and Identity](https://github.com/StratumServer/Stratum/wiki/Commands-and-Identity)
 - [Detection and Compatibility](https://github.com/StratumServer/Stratum/wiki/Detection-and-Compatibility)
 - [Why Stratum Is a Fork](https://github.com/StratumServer/Stratum/wiki/Why-Stratum-Is-a-Fork)
+- [Roles and Privileges](https://github.com/StratumServer/Stratum/wiki/Roles-and-Privileges)
 
 ## Source of Truth
 
