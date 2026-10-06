@@ -85,9 +85,9 @@ These commands are available when the server has configured them with text conte
 
 ## Class changes
 
-### /class [class], /class request [class]
+### /class [info|list|change|cancel] [class]
 
-Shows your current class or requests a class change. The exact behavior depends on the server's config for `Commands.ClassChange`. If the command requires staff approval, your request goes into the staff queue (`/classrequests`).
+Shows your current class (`/class info`), lists available classes (`/class list`), requests a class change (`/class change <class>`), or cancels a pending change request (`/class cancel`). The exact behavior depends on the server's config for `Commands.ClassChange`. If the command requires staff approval, your request goes into the staff queue (`/classrequests`). Configurable under `Commands.ClassChange`.
 
 ## Kits
 
@@ -99,7 +99,7 @@ Lists the kits you have been assigned, or redeems a named kit. Kits are created 
 
 ### /pvecombat
 
-Shows or toggles PvE combat mode for yourself, if the server has enabled it. Configurable under `Commands.CoopCombat`.
+Toggles cooperative PvE combat mode server-wide (lowers creature hit invulnerability so multiple players can damage the same target). Configurable under `Commands.CoopCombat`.
 
 ## Related References
 

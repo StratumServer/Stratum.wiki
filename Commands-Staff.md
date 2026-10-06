@@ -22,7 +22,7 @@ Removes an active warning by its numeric ID (shown in `/warnings` output).
 
 ### /mute <player> <duration> <reason>
 
-Mutes a player for a duration (for example `1h`, `30m`) or permanently with `0`. Configurable under `Commands.Mute`.
+Mutes a player for a duration or permanently. Duration examples: `10m`, `2h`, `7d`. Use `perm`, `permanent`, or `forever` for a permanent mute. Configurable under `Commands.Mute`.
 
 ### /unmute <player> [reason]
 
@@ -92,9 +92,9 @@ Manages the optional lives system. `/lives leaderboard` shows a public ranking. 
 
 ## Class change management
 
-### /classrequests [list|approve|deny] [player] [class]
+### /classrequests [list|info|approve|deny] [id] [note]
 
-Manages class change requests submitted by players via `/class request`. Configurable under `Commands.ClassChangeManage`.
+Manages class change requests submitted by players via `/class change`. Configurable under `Commands.ClassChangeManage`.
 
 ## Kit management
 
@@ -130,6 +130,10 @@ Clears visible chat history for all online players.
 
 ## World and server controls
 
+### /setspawn
+
+Sets the server spawn point to your current position. Configurable under `Commands.SetSpawn`.
+
 ### /mobs [status|set|scale|wipe] [category] [confirm]
 
 Controls natural mob spawning and can wipe all loaded creatures. Requires `controlserver` privilege. Configurable under `Commands.MobSpawning`.
@@ -138,9 +142,9 @@ Controls natural mob spawning and can wipe all loaded creatures. Requires `contr
 
 Shows or toggles global PvP. Configurable under `Commands.Pvp`.
 
-### /friendlyfire [on|off|toggle]
+### /friendlyfire [on|off|toggle|status]
 
-Shows or toggles friendly fire. Configurable under `Commands.FriendlyFire`.
+Toggles whether players in the same player group can damage each other. Does not affect PvP between players in different groups. Configurable under `Commands.FriendlyFire`.
 
 ### /clearitems [now|cancel]
 
@@ -154,9 +158,15 @@ Schedules a server restart with countdown warnings broadcast to players. Use `ca
 
 Shows current server tick rate and milliseconds per tick. Requires `controlserver` privilege.
 
-### /roles [list|get|set|...] ...
+### /roles [list|info|grant|revoke|applyall] ...
 
 Edits server roles at runtime without restarting. Requires `controlserver` privilege. Configurable under `Commands.RoleEditing`.
+
+## Group administration
+
+### /group admin ...
+
+Administers player groups: manage kinds, locks, roster freezes, relations, and tags. Requires the `manageotherplayergroups` privilege. Configurable under `Commands.GroupAdmin`.
 
 ## Vanish
 
