@@ -1,105 +1,264 @@
 # Player Commands
 
-This page covers the commands players use on a Stratum server: teleportation, homes, private messages, player information, class changes, and kits. All of these are configurable; a server admin can disable any command or restrict it to specific roles by editing `stratum-commands.json`.
+This page lists all player-facing commands added by Stratum. All of them require the base `chat` privilege (default for regular players). A server admin can disable any command or restrict it to specific roles by editing `stratum-commands.json`.
 
-## How access works
+**Tip:** Do not type the `[` and `]` in command syntax examples below. Those are used only to mark optional arguments.
 
-Stratum uses a privilege-based access model inherited from Vintage Story. Each command also has a configurable `Privilege` field in `stratum-commands.json`. If that field is empty, any player with the base privilege for that command (usually `chat`) can use it. If it names a privilege, only players whose role grants that privilege can use it.
+To check which commands are enabled on your server and what privileges they require, an admin can run `/stratum access`.
 
-To check which commands are enabled and what privileges they require on a running server, an admin can run `/stratum access`.
+---
 
-## Teleportation
+## /spawn
 
-### /spawn
+```
+/spawn
+```
 
-Teleports you to the server spawn point. Configurable under `Commands.Spawn`.
+Teleports you to the server spawn point. If a teleport warmup is configured, you must stand still for the warmup period before the teleport fires.
 
-### /wilderness
+**Config key:** `Commands.Spawn`
 
-Teleports you to a random unclaimed location near spawn. The server configures the radius and warmup delay. Configurable under `Commands.Wilderness`.
+---
 
-### /tpa, /tpaccept, /tpdeny, /tpdecline, /tpacancel
+## /wilderness
 
-Teleport-request flow between players. `/tpa <player>` sends a request. The target can accept with `/tpaccept` or decline with `/tpdeny` (also `/tpdecline`). The sender can cancel a pending request with `/tpacancel`.
+```
+/wilderness
+```
 
-All five commands share the `Commands.TeleportRequests.Request` config block.
+Teleports you to a random unclaimed location near spawn. The radius and warmup delay are configured by the server admin.
 
-### /tpahere
+**Config key:** `Commands.Wilderness`
 
-Requests that another player teleport to you. The target receives a prompt and can accept or decline. Configurable under `Commands.TeleportRequests.Here` and `Commands.TeleportRequests.AllowTpaHere`.
+---
 
-### /back
+## /tpa
 
-Teleports you to your last Stratum teleport destination or your last death location. Configurable under `Commands.Back`.
+```
+/tpa <player>
+/tpa accept
+/tpa decline
+/tpa cancel
+```
 
-## Homes
+Teleport-request system.
 
-### /home [name]
+- `/tpa <player>`: sends a request to the named online player asking to teleport to them. The target receives a prompt and has a configurable number of seconds to respond.
+- `/tpa accept` or `/tpaccept`: accepts the pending request addressed to you, triggering the teleport.
+- `/tpa decline`, `/tpa deny`, `/tpdeny`, or `/tpdecline`: declines the request.
+- `/tpa cancel` or `/tpacancel`: cancels your own outgoing request before the target responds.
 
-Teleports you to a saved home. Without a name, goes to your default home. Configurable under `Commands.Homes.Home`.
+You cannot send a request to yourself. A cooldown applies between outgoing requests (configured by the server).
 
-### /homes
+**Config key:** `Commands.TeleportRequests.Request`
 
-Lists your saved homes.
+---
 
-### /sethome [name]
+## /tpahere
 
-Saves your current position as a home. Without a name, sets or overwrites your default home. The server controls how many homes each role can hold via `Commands.Homes.DefaultMaxHomes` and `Commands.Homes.MaxHomesByRole`. Configurable under `Commands.Homes.SetHome`.
+```
+/tpahere <player>
+```
 
-### /delhome <name>
+Asks the named online player to teleport to you instead. The target receives a prompt; they accept or decline with `/tpa accept` / `/tpa decline`.
 
-Deletes a saved home. Configurable under `Commands.Homes.DeleteHome`.
+Both `Commands.TeleportRequests.Here` and `Commands.TeleportRequests.AllowTpaHere` must be enabled for this command to register.
 
-## Private messages
+**Config key:** `Commands.TeleportRequests.Here` + `Commands.TeleportRequests.AllowTpaHere`
 
-### /msg <player> <message>, /tell <player> <message>, /w <player> <message>
+---
 
-Sends a private message to an online player. All three aliases are equivalent.
+## /home
 
-### /reply <message>, /r <message>
+```
+/home [name]
+```
 
-Replies to the last private message you received. Configurable together with `/msg` under `Commands.Message`.
+Teleports you to a saved home.
 
-## Player information
+- `/home`: if you have only one home, or a home named `home`, goes there directly. If you have multiple homes with no default, lists the available names.
+- `/home <name>`: goes to the named home.
 
-### /near
+Home names are case-insensitive. If the home position is outside the current world bounds, the teleport is rejected.
 
-Lists players near you. Configurable under `Commands.Near`.
+**Config key:** `Commands.Homes.Home`
 
-### /seen <player>
+---
 
-Shows when a player was last online. Works for offline players. Configurable under `Commands.Seen`.
+## /homes
 
-### /uptime
+```
+/homes
+```
 
-Shows how long the server has been running since the last restart. Available to all players with the `chat` privilege.
+Lists all of your saved homes with their coordinates and how many you have used out of your allowed maximum.
 
-## Server information
+**Config key:** `Commands.Homes.Home`
 
-These commands are available when the server has configured them with text content under `Commands.InfoCommands`:
+---
 
-- `/rules` shows the server rules
-- `/discord` shows the server Discord link
-- `/website` shows the server website
-- `/motd` shows the message of the day
+## /sethome
 
-## Class changes
+```
+/sethome [name]
+```
 
-### /class [info|list|change|cancel] [class]
+Saves your current position as a home. Without a name, sets or overwrites the home named `home`.
 
-Shows your current class (`/class info`), lists available classes (`/class list`), requests a class change (`/class change <class>`), or cancels a pending change request (`/class cancel`). The exact behavior depends on the server's config for `Commands.ClassChange`. If the command requires staff approval, your request goes into the staff queue (`/classrequests`). Configurable under `Commands.ClassChange`.
+Home names may only contain letters, numbers, hyphens, and underscores (max 32 characters). You cannot exceed the home limit set for your role (`Commands.Homes.DefaultMaxHomes`, overridable per role in `Commands.Homes.MaxHomesByRole`). Overwriting an existing home by name does not count against the limit.
 
-## Kits
+**Config key:** `Commands.Homes.SetHome`
 
-### /kit [name]
+---
 
-Lists the kits you have been assigned, or redeems a named kit. Kits are created and managed by staff with `/kitedit`. Configurable under `Commands.Kits`.
+## /delhome
 
-## PvE combat
+```
+/delhome [name]
+```
 
-### /pvecombat
+Deletes a saved home. Without a name, deletes the home named `home` if it exists, or the only home you have if you have exactly one.
 
-Toggles cooperative PvE combat mode server-wide (lowers creature hit invulnerability so multiple players can damage the same target). Configurable under `Commands.CoopCombat`.
+**Config key:** `Commands.Homes.DeleteHome`
+
+---
+
+## /back
+
+```
+/back
+```
+
+Teleports you to your last Stratum teleport destination or your last death location. Only locations from Stratum-tracked teleports (spawn, home, tpa, wilderness) and deaths are remembered. There is no location stored until you have done at least one of those.
+
+**Config key:** `Commands.Back`
+
+---
+
+## /msg, /tell, /w
+
+```
+/msg <player> <message>
+/tell <player> <message>
+/w <player> <message>
+```
+
+Sends a private message to an online player. All three commands are identical. The sender and recipient each see the message; no one else does. The recipient's name is stored so `/reply` works immediately after.
+
+**Config key:** `Commands.Message`
+
+---
+
+## /reply, /r
+
+```
+/reply <message>
+/r <message>
+```
+
+Replies to the last player who sent you a private message, or the last player you sent one to. If your last message partner is no longer online, the command returns an error.
+
+**Config key:** `Commands.Message`
+
+---
+
+## /near
+
+```
+/near [radius]
+```
+
+Lists players within the given radius (in blocks). Without an argument, uses the server's configured default radius. The maximum allowed radius is set by `Commands.NearMaxRadiusBlocks`. Spectators and vanished staff (who you cannot see) are not listed.
+
+**Config key:** `Commands.Near`
+
+---
+
+## /seen
+
+```
+/seen <player>
+```
+
+Shows when a player was last online. Works for offline players. If the player is currently online, shows how long they have been connected.
+
+**Config key:** `Commands.Seen`
+
+---
+
+## /uptime
+
+```
+/uptime
+```
+
+Shows how long the server has been running since the last restart, formatted as days, hours, minutes, and seconds.
+
+Available to any player with the `chat` privilege (not configurable beyond that).
+
+---
+
+## /rules, /discord, /website, /motd
+
+```
+/rules
+/discord
+/website
+/motd
+```
+
+Shows the server's configured rules text, Discord invite link, website URL, or message of the day respectively. Each command returns an error if the server admin has not configured the corresponding text in `ServerInfo`.
+
+All four commands share the same config key and are enabled or disabled together.
+
+**Config key:** `Commands.InfoCommands`
+
+---
+
+## /class
+
+```
+/class [info|list|change|cancel] [class] [reason]
+```
+
+Manages your character class.
+
+- `/class` or `/class info`: shows your current class.
+- `/class list`: lists the available classes on this server.
+- `/class change <class>`: requests a class change. Depending on the server's config, this may apply immediately or be sent to the staff queue for approval (see `/classrequests`).
+- `/class cancel`: cancels a pending class change request.
+
+**Config key:** `Commands.ClassChange`
+
+---
+
+## /kit
+
+```
+/kit
+/kit <name>
+```
+
+- `/kit`: lists the kits assigned to you, along with their item counts, cooldowns, and any once-per-life restrictions.
+- `/kit <name>`: redeems the named kit. Items are added directly to your inventory. If your inventory is full, overflow items are dropped at your feet. A per-kit cooldown may prevent immediate re-use.
+
+A kit with no role assignment is available to all players with kit access. A kit marked `oneperlife` can only be redeemed once between deaths.
+
+**Config key:** `Commands.Kits`
+
+---
+
+## /pvecombat
+
+```
+/pvecombat [on|off|toggle|status]
+```
+
+Shows or toggles cooperative PvE combat mode. When on, creature hit invulnerability is reduced so multiple players can damage the same target simultaneously. This is a server-wide setting, not per-player.
+
+**Config key:** `Commands.CoopCombat`
+
+---
 
 ## Related References
 
