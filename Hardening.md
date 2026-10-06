@@ -14,7 +14,7 @@ The canonical config model is `StratumConfig` and runtime wiring starts in `Stra
 
 These settings cap packet traffic per client and per packet type, with optional violation-based disconnects.
 
-`stratum.default.json`:
+Defaults (from `StratumPacketLimitsConfig` in `StratumConfig.cs`):
 
 ```json
 "PacketLimits": {
@@ -48,18 +48,19 @@ return TextCommandResult.Success(StratumRuntime.PacketLimiter.BuildReport() + "\
 
 `PacketBackPressure` is handled by `StratumRuntime.PacketBackPressure` (`StratumPacketBackPressure`).
 
-Back-pressure is separate from packet limits:
+Back-pressure is separate from packet limits: limits classify and rate-limit abusive input, while back-pressure caps main-thread packet drain work per tick.
 
-- limits classify/rate-limit abusive input
-- back-pressure caps main-thread packet drain work per tick
+Defaults (from `StratumPacketBackPressureConfig` in `StratumConfig.cs`):
 
 ```csharp
-public bool Enabled { get; set; } = true;
+public bool Enabled { get; set; } = false;
 public int MaxMillisecondsPerTick { get; set; } = 25;
 public int MaxPacketsPerClientPerTick { get; set; } = 32;
 public int MaxQueueDepthPerClient { get; set; } = 2000;
 public bool KickOnQueueOverflow { get; set; } = true;
 ```
+
+Back-pressure is disabled by default. Enable it with `/stratum set PacketBackPressure.Enabled true` on a running server, or set it in `stratum.json` before startup.
 
 See deep dive: [Feature: Packet Back-Pressure](https://github.com/StratumServer/Stratum/wiki/Feature-Packet-Back-Pressure).
 
