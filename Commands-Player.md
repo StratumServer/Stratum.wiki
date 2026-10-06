@@ -1,10 +1,10 @@
 # Player Commands
 
-This page lists all player-facing commands added by Stratum. All of them require the base `chat` privilege (default for regular players). A server admin can disable any command or restrict it to specific roles by editing `stratum-commands.json`.
+This page lists all player-facing commands added by Stratum. Most require the base `chat` privilege (default for regular players). Some commands have their own custom privilege configured in `stratum-commands.json`; `/pvecombat`, for example, defaults to `stratum.coopcombat`. A server admin can disable any command or restrict it to specific roles by editing `stratum-commands.json`.
 
 **Tip:** Do not type the `[` and `]` in command syntax examples below. Those are used only to mark optional arguments.
 
-To check which commands are enabled on your server and what privileges they require, an admin can run `/stratum access`.
+To check which commands are enabled on your server and what privileges they require, an admin can run `/stratum access`. Note that `/uptime` does not appear there; it is always available to players with the `chat` privilege.
 
 ---
 
@@ -223,7 +223,7 @@ All four commands share the same config key and are enabled or disabled together
 
 Manages your character class.
 
-- `/class` or `/class info`: shows your current class.
+- `/class` or `/class info`: shows your current class, remaining self-service changes, and any open change request.
 - `/class list`: lists the available classes on this server.
 - `/class change <class>`: requests a class change. Depending on the server's config, this may apply immediately or be sent to the staff queue for approval (see `/classrequests`).
 - `/class cancel`: cancels a pending class change request.

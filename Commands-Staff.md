@@ -4,7 +4,7 @@ This page lists all staff and admin commands added by Stratum. Most require the 
 
 **Tip:** Do not type the `[` and `]` in syntax examples below. Those mark optional arguments.
 
-Run `/stratum access` to see which commands are enabled on your server and what privilege each requires.
+Run `/stratum access` to see which commands are enabled on your server and what privilege each requires. Note that `/tps`, `/uptime`, and `/revive` do not appear in `/stratum access` output; they are registered outside the access catalog.
 
 ---
 
@@ -582,11 +582,11 @@ Clears all dropped items on the ground.
 ### /restart
 
 ```
-/restart <minutes>
+/restart <1-60>
 /restart cancel
 ```
 
-Schedules a server restart with countdown warnings broadcast to players at regular intervals. Use `cancel` to abort a pending restart.
+Schedules a server restart with countdown warnings broadcast to players at regular intervals. The delay must be between 1 and 60 minutes. Use `cancel` to abort a pending restart.
 
 **Config key:** `Commands.Restart`
 
