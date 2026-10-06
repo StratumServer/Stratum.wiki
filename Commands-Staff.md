@@ -633,10 +633,30 @@ Requires `controlserver` privilege.
 ### /group admin
 
 ```
-/group admin ...
+/group admin info <group>
+/group admin add <group> <player> [level]
+/group admin remove <group> <player>
+/group admin lock <group> <player> [duration]
+/group admin unlock <group> <player>
+/group admin freeze <group> [on|off]
+/group admin kind <group> [kind]
+/group admin kinds
+/group admin tag <group> [tag]
+/group admin relation <group> <otherGroup> [ally|enemy|neutral]
 ```
 
-Administers player groups beyond the standard `/group` commands available to all players: manage group kinds, locks, roster freezes, relations, and tags. The available subcommands are determined by the server configuration.
+Administers player groups with staff authority. Requires `Groups.Enabled = true` in config.
+
+- `info <group>`: shows group details: kind, member count, roster freeze state, tag, relations, and locked members.
+- `add <group> <player> [level]`: adds a known player to the group at the given membership level (1 = Member, 2 = Op, 3 = Owner; default 1). If the group's kind is exclusive and the player is already in another group of the same kind, the old group membership is removed first.
+- `remove <group> <player>`: removes a player from the group, clearing any lock on them in that group.
+- `lock <group> <player> <duration>`: locks a player into the group so they cannot leave voluntarily. Duration format: `30s`, `90m`, `4h`, `3d`, `2w`, or omit/`perm`/`permanent`/`forever` for permanent. The group's kind must have `Lockable = true`.
+- `unlock <group> <player>`: removes a lock, allowing the player to leave voluntarily again.
+- `freeze <group> [on|off]`: freezes or unfreezes the group roster. A frozen roster prevents players from joining or leaving the group through normal commands. Without an argument, toggles the current state.
+- `kind <group> [kind]`: sets or shows the group's kind. Without a kind argument, shows the current kind. Use `none` or `unclassified` to clear the kind. Use `kinds` to list available kinds.
+- `kinds`: lists all configured group kinds with their properties (exclusive, max members, lockable, same-side, player-creatable).
+- `tag <group> [tag]`: sets or shows the group's display tag. Without an argument, shows the current tag. Use `none` to clear it. The tag length is limited by `Groups.MaxTagLength`.
+- `relation <group> <otherGroup> [ally|enemy|neutral]`: sets or shows the relation between two groups. Without a relation argument, shows the current relation. Requires `Groups.RelationsEnabled = true`.
 
 Requires the `manageotherplayergroups` privilege.
 
