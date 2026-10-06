@@ -14,34 +14,15 @@ Stratum does not piggyback on vanilla server config. It loads its own config fil
 - `stratum-commands.json`
 - `stratum-performance.json`
 
-`StratumRuntime.LoadOrCreateConfig` sets those paths under the game config folder and saves them back out after load.
+`StratumRuntime.LoadOrCreateConfig` sets those paths under the game config folder, reads each file if it exists, runs any pending migration, and writes all three back out.
 
 ```csharp
 ConfigPath = Path.Combine(GamePaths.Config, "stratum.json");
 CommandsConfigPath = Path.Combine(GamePaths.Config, "stratum-commands.json");
 PerformanceConfigPath = Path.Combine(GamePaths.Config, "stratum-performance.json");
-
-if (!File.Exists(ConfigPath))
-{
-    Config = StratumConfig.CreateDefault();
-    SaveConfig();
-}
-else
-{
-    string json = File.ReadAllText(ConfigPath);
-    Config = JsonConvert.DeserializeObject<StratumConfig>(json) ?? StratumConfig.CreateDefault();
-    if (File.Exists(CommandsConfigPath))
-    {
-        Config.Commands = JsonConvert.DeserializeObject<StratumCommandsConfig>(File.ReadAllText(CommandsConfigPath)) ?? new StratumCommandsConfig();
-    }
-    if (File.Exists(PerformanceConfigPath))
-    {
-        Config.Performance = JsonConvert.DeserializeObject<StratumPerformanceConfig>(File.ReadAllText(PerformanceConfigPath)) ?? new StratumPerformanceConfig();
-    }
-    Config.EnsurePopulated();
-    SaveConfig();
-}
 ```
+
+Every load ends with `SaveConfig()`, which rewrites all three files. Edit the files while the server is stopped, or run `/stratum reload` immediately after an edit to pick up the change before the next write overwrites it.
 
 ## Startup Wiring
 
@@ -64,26 +45,36 @@ That same method also applies the timer-resolution setting and optional startup 
 
 ## Top-Level Sections
 
-`StratumConfig` is split into these areas:
+`StratumConfig` is split into these top-level areas. Sections marked *(sidecar)* live in a separate file.
 
-- `Diagnostics`
-- `Hardening`
-- `PacketLimits`
-- `PacketBackPressure`
-- `BlockBreakGuards`
-- `ClientModPolicy`
-- `Performance`
-- `Commands`
-- `Chat`
-- `Theme`
-- `CrowdSpawn`
-- `LoadTesting`
-- `LoginProtection`
-- `PlayerPrivacy`
-- `Nametags`
-- `Network`
+| Section | File | Purpose |
+|---|---|---|
+| `Diagnostics` | `stratum.json` | Startup logging, preflight check, update checker alerts |
+| `UpdateChecker` | `stratum.json` | Periodic Stratum update checks; notifies staff in-game |
+| `Hardening` | `stratum.json` | Packet monitoring, block break guards, inventory and entity packet guards |
+| `PacketLimits` | `stratum.json` | Per-client packet rate caps and violation-based kicks |
+| `PacketBackPressure` | `stratum.json` | Main-thread packet drain budget per tick (disabled by default) |
+| `BlockBreakGuards` | `stratum.json` | Server-side block break validation |
+| `Anticheat` | `stratum.json` | Movement, combat, and block-break anticheat checks (disabled by default) |
+| `ClientModPolicy` | `stratum.json` | Client mod whitelist enforcement |
+| `LoginProtection` | `stratum.json` | Damage immunity window on join |
+| `PlayerPrivacy` | `stratum.json` | Map pin disclosure and coordinate snapping |
+| `CrowdSpawn` | `stratum.json` | Spreads new players near each other at world spawn when server is crowded |
+| `MobSpawning` | `stratum.json` | Per-category mob spawn toggles and a global spawn rate multiplier |
+| `CoopCombat` | `stratum.json` | Cooperative PvE: reduces creature hit invulnerability so multiple players can damage the same target (disabled by default) |
+| `FriendlyFire` | `stratum.json` | Whether players in the same group can damage each other |
+| `CombatLog` | `stratum.json` | Combat log prevention: penalties for disconnecting during PvP (disabled by default) |
+| `Groups` | `stratum.json` | Group kinds, roster freeze, membership locks, and group relations for `/group admin` |
+| `Backup` | `stratum.json` | Scheduled automatic world backups (disabled by default) |
+| `Announcements` | `stratum.json` | Timed rotating server announcements (disabled by default) |
+| `ServerStats` | `stratum.json` | Anonymous opt-out telemetry: player count and version posted to a configurable endpoint |
+| `ServerInfo` | `stratum.json` | Text shown by `/rules`, `/discord`, `/website`, `/motd` |
+| `Appearance` | `stratum.json` | Theme (join/leave/disconnect styling), role prefixes, and nametags |
+| `LoadTesting` | `stratum.json` | Allows unauthenticated bot clients; for load testing only (disabled by default) |
+| `Commands` | `stratum-commands.json` *(sidecar)* | Per-command enable/disable and privilege settings |
+| `Performance` | `stratum-performance.json` *(sidecar)* | Chunk sending, entity ticking, autosave smoothing, pathfinding, physics, and more |
 
-The config also carries a `ConfigVersion` and a small migration step for older configs.
+The config also carries a `ConfigVersion` integer used by the migration step.
 
 ## Versioning
 
