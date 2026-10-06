@@ -218,15 +218,20 @@ All four commands share the same config key and are enabled or disabled together
 ## /class
 
 ```
-/class [info|list|change|cancel] [class] [reason]
+/class
+/class list
+/class change <class> [reason]
+/class cancel
 ```
 
 Manages your character class.
 
 - `/class` or `/class info`: shows your current class, remaining self-service changes, and any open change request.
-- `/class list`: lists the available classes on this server.
-- `/class change <class>`: requests a class change. Depending on the server's config, this may apply immediately or be sent to the staff queue for approval (see `/classrequests`).
-- `/class cancel`: cancels a pending class change request.
+- `/class list`: lists the class codes and names available on this server.
+- `/class change <class> [reason]`: changes your class. While you have self-service changes remaining, the change applies immediately and one use is deducted. Once you have none left, it sends a request to staff for approval (see `/classrequests`). A player can have at most one open request at a time; a new one replaces the old one. The `reason` argument is optional but staff can see it.
+- `/class cancel`: withdraws your open request.
+
+The server controls how many self-service changes each player gets via `Commands.ClassChangeSettings.SelfServiceChanges`. The default is `0`, meaning every change goes through staff approval. A value of `-1` means unlimited self-service changes.
 
 **Config key:** `Commands.ClassChange`
 

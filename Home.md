@@ -1,9 +1,10 @@
 # Stratum Wiki
 
-Start with the config pages, then use the feature deep dives for patch-level behavior. For commands, start with the player or staff command reference.
+Start here if you are setting up a server for the first time, then use the command references and feature deep dives.
 
 ## Pages
 
+- [Getting Started](https://github.com/StratumServer/Stratum/wiki/Getting-Started)
 - [Player Commands](https://github.com/StratumServer/Stratum/wiki/Commands-Player)
 - [Staff Commands](https://github.com/StratumServer/Stratum/wiki/Commands-Staff)
 - [Server Config](https://github.com/StratumServer/Stratum/wiki/Server-Config)
@@ -28,14 +29,15 @@ Each page should map behavior to one or more of:
 
 ## Reading Order
 
-1. [Player Commands](https://github.com/StratumServer/Stratum/wiki/Commands-Player) (players and server operators)
-2. [Staff Commands](https://github.com/StratumServer/Stratum/wiki/Commands-Staff) (moderation and server controls)
-3. [Server Config](https://github.com/StratumServer/Stratum/wiki/Server-Config) (initial setup)
-4. [Feature Index](https://github.com/StratumServer/Stratum/wiki/Feature-Index)
-5. [Performance](https://github.com/StratumServer/Stratum/wiki/Performance)
-6. [Hardening](https://github.com/StratumServer/Stratum/wiki/Hardening)
-7. [Commands and Identity](https://github.com/StratumServer/Stratum/wiki/Commands-and-Identity)
-8. [Detection and Compatibility](https://github.com/StratumServer/Stratum/wiki/Detection-and-Compatibility)
+1. [Getting Started](https://github.com/StratumServer/Stratum/wiki/Getting-Started) (new server operators)
+2. [Player Commands](https://github.com/StratumServer/Stratum/wiki/Commands-Player) (players and server operators)
+3. [Staff Commands](https://github.com/StratumServer/Stratum/wiki/Commands-Staff) (moderation and server controls)
+4. [Server Config](https://github.com/StratumServer/Stratum/wiki/Server-Config) (initial setup)
+5. [Feature Index](https://github.com/StratumServer/Stratum/wiki/Feature-Index)
+6. [Performance](https://github.com/StratumServer/Stratum/wiki/Performance)
+7. [Hardening](https://github.com/StratumServer/Stratum/wiki/Hardening)
+8. [Commands and Identity](https://github.com/StratumServer/Stratum/wiki/Commands-and-Identity)
+9. [Detection and Compatibility](https://github.com/StratumServer/Stratum/wiki/Detection-and-Compatibility)
 
 ## Writing Rule
 

@@ -188,7 +188,7 @@ The change is written to config immediately.
 /chatclear [lines]
 ```
 
-Clears visible chat history for all online players by sending blank lines. Without an argument, uses the server's configured line count (`Commands.ClearChatLines`). A message informs players that chat was cleared by staff.
+Clears visible chat history for all online players by sending blank lines. Without an argument, uses the server's configured line count (`Commands.ClearChatLines`, default 80). If you pass a number larger than `ClearChatLines`, it is clamped to that value without an error. The configured maximum is 200. A message informs players that chat was cleared by staff.
 
 **Config key:** `Commands.ChatControl`
 
@@ -453,15 +453,22 @@ The `<player>` argument also accepts `group:<id>` to apply the operation to all 
 ### /classrequests
 
 ```
-/classrequests [list|info|approve|deny] [id] [note]
+/classrequests
+/classrequests list [pending|approved|denied|cancelled|all]
+/classrequests info <id>
+/classrequests approve <id> [note]
+/classrequests deny <id> [reason]
 ```
 
 Manages class change requests submitted by players via `/class change`.
 
-- `/classrequests` or `/classrequests list`: lists pending requests.
-- `/classrequests info <id>`: shows details for a specific request.
-- `/classrequests approve <id> [note]`: approves the request and applies the class change.
-- `/classrequests deny <id> [note]`: denies the request.
+- `/classrequests` or `/classrequests list`: lists pending requests, newest first, up to 20 at a time.
+- `/classrequests list <status>`: filters by status. Valid values: `pending`, `approved`, `denied`, `cancelled`, `all`.
+- `/classrequests info <id>`: shows one request in full, including who settled it and whether it has been applied.
+- `/classrequests approve <id> [note]`: approves a pending request. If the player is online, the class changes at once; if offline, it applies on their next join. The optional note is shown to the player.
+- `/classrequests deny <id> [reason]`: denies a pending request. The reason is shown to the player when they are online or on next join.
+
+A request can only be settled once. Approving a request for a class the server no longer recognizes will fail; deny it instead.
 
 **Config key:** `Commands.ClassChangeManage`
 
