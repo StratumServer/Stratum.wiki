@@ -87,28 +87,15 @@ The config also carries a `ConfigVersion` and a small migration step for older c
 
 ## Versioning
 
-Current default config version is `2`. The migration code only touches values that match the old default exactly, so custom settings stay custom.
-
-```csharp
-if (ConfigVersion < 2)
-{
-    StratumPhysicsConfig phys = Performance?.Physics;
-    if (phys != null)
-    {
-        if (phys.ParallelThreshold == 256) phys.ParallelThreshold = 32;
-    }
-    ConfigVersion = 2;
-}
-```
+Current config version is `4`, defined in `StratumConfigMigration.CurrentVersion`. The migration code only touches values that match the old defaults exactly, so custom settings stay custom.
 
 ## Practical Reading
 
 If you want to understand what a setting does, the order is:
 
-1. The JSON default in `StratumServer/stratum.default.json`
-2. The config class in `StratumConfig`
-3. The runtime class that consumes it
-4. The patch file that changes the live behavior
+1. The config class in `StratumConfig` (defaults are inline in property initializers)
+2. The runtime class that consumes it
+3. The patch file that changes the live behavior
 
 ## Related References
 

@@ -1,9 +1,11 @@
 # Stratum Wiki
 
-Start with the config pages, then use the feature deep dives for patch-level behavior.
+Start with the config pages, then use the feature deep dives for patch-level behavior. For commands, start with the player or staff command reference.
 
 ## Pages
 
+- [Player Commands](https://github.com/StratumServer/Stratum/wiki/Commands-Player)
+- [Staff Commands](https://github.com/StratumServer/Stratum/wiki/Commands-Staff)
 - [Server Config](https://github.com/StratumServer/Stratum/wiki/Server-Config)
 - [Feature Index](https://github.com/StratumServer/Stratum/wiki/Feature-Index)
 - [Performance](https://github.com/StratumServer/Stratum/wiki/Performance)
@@ -26,12 +28,14 @@ Each page should map behavior to one or more of:
 
 ## Reading Order
 
-1. [Server Config](https://github.com/StratumServer/Stratum/wiki/Server-Config)
-2. [Feature Index](https://github.com/StratumServer/Stratum/wiki/Feature-Index)
-3. [Performance](https://github.com/StratumServer/Stratum/wiki/Performance)
-4. [Hardening](https://github.com/StratumServer/Stratum/wiki/Hardening)
-5. [Commands and Identity](https://github.com/StratumServer/Stratum/wiki/Commands-and-Identity)
-6. [Detection and Compatibility](https://github.com/StratumServer/Stratum/wiki/Detection-and-Compatibility)
+1. [Player Commands](https://github.com/StratumServer/Stratum/wiki/Commands-Player) (players and server operators)
+2. [Staff Commands](https://github.com/StratumServer/Stratum/wiki/Commands-Staff) (moderation and server controls)
+3. [Server Config](https://github.com/StratumServer/Stratum/wiki/Server-Config) (initial setup)
+4. [Feature Index](https://github.com/StratumServer/Stratum/wiki/Feature-Index)
+5. [Performance](https://github.com/StratumServer/Stratum/wiki/Performance)
+6. [Hardening](https://github.com/StratumServer/Stratum/wiki/Hardening)
+7. [Commands and Identity](https://github.com/StratumServer/Stratum/wiki/Commands-and-Identity)
+8. [Detection and Compatibility](https://github.com/StratumServer/Stratum/wiki/Detection-and-Compatibility)
 
 ## Writing Rule
 

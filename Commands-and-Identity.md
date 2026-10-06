@@ -115,6 +115,8 @@ That is the intended detection surface for both server and client mods.
 
 ## Related References
 
+- [Player Commands](https://github.com/StratumServer/Stratum/wiki/Commands-Player)
+- [Staff Commands](https://github.com/StratumServer/Stratum/wiki/Commands-Staff)
 - [Detection and Compatibility](https://github.com/StratumServer/Stratum/wiki/Detection-and-Compatibility)
 - [Hardening](https://github.com/StratumServer/Stratum/wiki/Hardening)
 - [Feature Index](https://github.com/StratumServer/Stratum/wiki/Feature-Index)
